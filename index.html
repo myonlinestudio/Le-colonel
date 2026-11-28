@@ -8,15 +8,15 @@
 <title>Le Colonel — L'univers des fromages</title>
 <meta name="description" content="Découvrez les fromages, leurs familles, leurs terroirs et leurs appellations.">
 <link rel="manifest" href="./manifest.webmanifest">
-<link rel="icon" type="image/svg+xml" href="./icons/colonel.svg">
+<link rel="icon" type="image/svg+xml" href="./icons/colonel.svg?v=2">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="Le Colonel">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="application-name" content="Le Colonel">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
-<link rel="apple-touch-icon" href="./icons/colonel.svg">
+<link rel="apple-touch-icon" sizes="180x180" href="./icons/colonel.svg?v=2">
 <meta name="color-scheme" content="light">
-<link rel="stylesheet" href="styles.css?v=homepage-photo-centered-20261122-1">
+<link rel="stylesheet" href="styles.css?v=install-reset-20261128-2">
 </head>
 <body>
 
@@ -127,7 +127,7 @@ Les labels sont présentés à titre pédagogique.
 </div>
 
 <script src="data.js"></script>
-<script src="app.js?v=cheese-only-20261122-1"></script>
+<script src="app.js?v=install-reset-20261128-2"></script>
 <script>
 if ("serviceWorker" in navigator && location.protocol.startsWith("http")) {
   window.addEventListener("load", () => navigator.serviceWorker.register("./service-worker.js").catch(err => console.warn("Service worker:", err)));
