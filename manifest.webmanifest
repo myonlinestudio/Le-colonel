@@ -1,22 +1,22 @@
 {
   "id": "./",
   "name": "Le Colonel",
-  "short_name": "Colonel",
+  "short_name": "Le Colonel",
   "description": "L'encyclopédie élégante des fromages, de leurs terroirs et de leurs appellations.",
   "lang": "fr-FR",
-  "start_url": "./index.html",
+  "start_url": "./index.html?source=home-icon-v2",
   "scope": "./",
   "display": "standalone",
   "display_override": ["standalone"],
   "orientation": "portrait",
-  "background_color": "#f7f4ed",
-  "theme_color": "#f7f4ed",
+  "background_color": "#f7f3e9",
+  "theme_color": "#f7f3e9",
   "icons": [
     {
-      "src": "./icons/colonel.svg",
+      "src": "./icons/colonel.svg?v=2",
       "sizes": "any",
       "type": "image/svg+xml",
-      "purpose": "any"
+      "purpose": "any maskable"
     }
   ]
 }
