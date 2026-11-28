@@ -739,3 +739,82 @@ color:#405846;
 @media(max-width:620px) {
 .universe-link {padding:8px 9px;font-size:12px;gap:5px}
 }
+
+
+/* Installation depuis le menu principal */
+.install-menu-item {
+  display:block;
+  width:100%;
+  padding:13px 15px;
+  border:1px solid #e7e1d4;
+  border-radius:14px;
+  background:#f7f4ed;
+  color:#53675a;
+  text-align:left;
+  font:600 14px Arial,sans-serif;
+  cursor:pointer;
+}
+.install-menu-item:disabled {opacity:.65;cursor:default}
+.install-help-overlay {
+  position:fixed;
+  inset:0;
+  z-index:100;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  padding:18px;
+  background:rgba(24,31,26,.58);
+}
+.install-help-card {
+  position:relative;
+  width:min(460px,100%);
+  padding:30px 24px 24px;
+  border:1px solid #eee8dc;
+  border-radius:24px;
+  background:#fbfaf6;
+  box-shadow:0 18px 60px rgba(0,0,0,.2);
+}
+.install-help-card h2 {
+  margin:12px 0;
+  color:#46594b;
+  font:normal 29px/1.12 Georgia,serif;
+}
+.install-help-card p {color:#686e65;line-height:1.6}
+.install-help-kicker {
+  color:#9b8258;
+  font-size:10px;
+  font-weight:bold;
+  letter-spacing:2px;
+  text-transform:uppercase;
+}
+.install-help-close {
+  position:absolute;
+  top:13px;
+  right:14px;
+  width:36px;
+  height:36px;
+  border:0;
+  border-radius:50%;
+  background:#f0ede5;
+  color:#53675a;
+  font-size:24px;
+}
+.install-help-card ol {display:grid;gap:14px;padding:0;list-style:none}
+.install-help-card li {display:flex;gap:12px;align-items:flex-start;color:#424b42;line-height:1.5}
+.install-help-card li span {
+  display:flex;
+  flex:0 0 28px;
+  width:28px;
+  height:28px;
+  align-items:center;
+  justify-content:center;
+  border-radius:50%;
+  background:#e8dfcc;
+  color:#53675a;
+  font-weight:bold;
+}
+.install-help-note {padding:12px 14px;border-radius:12px;background:#f1eee6;font-size:12px}
+@media(max-width:620px) {
+  nav.open {gap:10px}
+  .install-menu-item {margin-top:3px}
+}
