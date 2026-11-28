@@ -445,7 +445,7 @@ if (installButton) {
     ? window.navigator.standalone === true
     : window.matchMedia("(display-mode: standalone)").matches;
   if (isStandalone) {
-    installButton.textContent = "Application déjà installée";
+    installButton.textContent = "Le Colonel est déjà installé";
     installButton.disabled = true;
   }
   installButton.addEventListener("click", async () => {
