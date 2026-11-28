@@ -1,11 +1,16 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
-  <rect width="512" height="512" rx="112" fill="#172a23"/>
-  <circle cx="256" cy="256" r="184" fill="#f7f1df"/>
-  <path d="M112 287c0-86 64-151 144-151s144 65 144 151v54H112z" fill="#e5b84d"/>
-  <path d="M112 287c0-86 64-151 144-151s144 65 144 151" fill="none" stroke="#9a6b2e" stroke-width="15" stroke-linecap="round"/>
-  <circle cx="208" cy="233" r="13" fill="#9a6b2e"/>
-  <circle cx="293" cy="196" r="10" fill="#9a6b2e"/>
-  <circle cx="326" cy="276" r="16" fill="#9a6b2e"/>
-  <path d="M112 341h288" stroke="#172a23" stroke-width="18" stroke-linecap="round"/>
-  <text x="256" y="402" text-anchor="middle" font-family="Georgia,serif" font-size="39" font-weight="bold" letter-spacing="5" fill="#f7f1df">COLONEL</text>
+  <rect width="512" height="512" rx="104" fill="#f7f3e9"/>
+  <rect x="30" y="30" width="452" height="452" rx="82" fill="none" stroke="#292522" stroke-width="5"/>
+  <path d="M185 105h47v16h-47z" fill="#244b83"/>
+  <path d="M232 105h47v16h-47z" fill="#f7f3e9" stroke="#d7d0c2" stroke-width="1"/>
+  <path d="M279 105h47v16h-47z" fill="#a33d48"/>
+  <path d="M256 151c-12-19-35-14-35 5 0 12 16 23 35 36 19-13 35-24 35-36 0-19-23-24-35-5z" fill="none" stroke="#292522" stroke-width="5"/>
+  <text x="256" y="258" text-anchor="middle" font-family="Georgia,serif" font-size="108" letter-spacing="-10" fill="#292522">LC</text>
+  <g fill="none" stroke="#292522" stroke-width="5" stroke-linecap="round">
+    <path d="M229 300l-73-28M225 316l-83-2M229 332l-73 26"/>
+    <path d="M283 300l73-28M287 316l83-2M283 332l73 26"/>
+  </g>
+  <path d="M247 306q9-9 18 0l-9 12z" fill="#a33d48"/>
+  <text x="256" y="414" text-anchor="middle" font-family="Georgia,serif" font-size="34" letter-spacing="5" fill="#292522">LE COLONEL</text>
+  <path d="M125 438h262" stroke="#a33d48" stroke-width="3"/>
 </svg>
