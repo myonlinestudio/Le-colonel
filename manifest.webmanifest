@@ -1,15 +1,16 @@
 {
   "id": "./",
   "name": "Le Colonel",
-  "short_name": "Le Colonel",
-  "description": "L'univers des fromages : familles, terroirs et appellations.",
+  "short_name": "Colonel",
+  "description": "L'encyclopédie élégante des fromages, de leurs terroirs et de leurs appellations.",
   "lang": "fr-FR",
   "start_url": "./index.html",
   "scope": "./",
   "display": "standalone",
+  "display_override": ["standalone"],
   "orientation": "portrait",
   "background_color": "#f7f4ed",
-  "theme_color": "#172a23",
+  "theme_color": "#f7f4ed",
   "icons": [
     {
       "src": "./icons/colonel.svg",
