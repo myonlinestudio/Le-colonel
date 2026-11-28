@@ -1,4 +1,4 @@
-const CACHE_NAME = "le-colonel-shell-v1";
+const CACHE_NAME = "le-colonel-shell-v3";
 const CORE_ASSETS = [
   "./",
   "./index.html",
@@ -7,6 +7,7 @@ const CORE_ASSETS = [
   "./data.js",
   "./manifest.webmanifest",
   "./icons/colonel.svg",
+  "./icons/colonel-180.png",
   "./quiz.html",
   "./quiz.js",
   "./carte-du-monde.html"
