@@ -430,30 +430,43 @@ $("#nav").classList.toggle("open");
 });
 
 let deferredInstallPrompt = null;
+let colonelIsInstalled = false;
+const installButton = $("#installAppBtn");
+const isIOSDevice = /iphone|ipad|ipod/i.test(navigator.userAgent) ||
+  (navigator.platform === "MacIntel" && navigator.maxTouchPoints > 1);
+function updateInstallButton() {
+  if (!installButton) return;
+  installButton.textContent = colonelIsInstalled ? "Le Colonel est installé" : "Installer Le Colonel";
+  installButton.disabled = colonelIsInstalled;
+}
+function detectInstalledMode() {
+  colonelIsInstalled = isIOSDevice
+    ? window.navigator.standalone === true
+    : window.matchMedia("(display-mode: standalone)").matches;
+  updateInstallButton();
+}
+detectInstalledMode();
+window.addEventListener("pageshow", detectInstalledMode);
+window.addEventListener("appinstalled", () => {
+  colonelIsInstalled = true;
+  updateInstallButton();
+});
 window.addEventListener("beforeinstallprompt", event => {
   event.preventDefault();
   deferredInstallPrompt = event;
 });
-const installButton = $("#installAppBtn");
 if (installButton) {
-  const isIOS = /iphone|ipad|ipod/i.test(navigator.userAgent) ||
-    (navigator.platform === "MacIntel" && navigator.maxTouchPoints > 1);
-  // Sur iOS, seule la propriété standalone d'Apple confirme l'ouverture
-  // depuis l'icône installée. Les navigateurs intégrés (ex. GitHub) peuvent
-  // annoncer un display-mode trompeur.
-  const isStandalone = isIOS
-    ? window.navigator.standalone === true
-    : window.matchMedia("(display-mode: standalone)").matches;
-  if (isStandalone) {
-    installButton.textContent = "Le Colonel est déjà installé";
-    installButton.disabled = true;
-  }
   installButton.addEventListener("click", async () => {
     $("#nav").classList.remove("open");
-    if (isStandalone) return;
+    detectInstalledMode();
+    if (colonelIsInstalled) return;
     if (deferredInstallPrompt) {
       deferredInstallPrompt.prompt();
-      await deferredInstallPrompt.userChoice;
+      const choice = await deferredInstallPrompt.userChoice;
+      if (choice && choice.outcome === "accepted") {
+        colonelIsInstalled = true;
+        updateInstallButton();
+      }
       deferredInstallPrompt = null;
       return;
     }
@@ -467,13 +480,13 @@ if (installButton) {
         <button class="install-help-close" type="button" aria-label="Fermer">×</button>
         <span class="install-help-kicker">Le Colonel · Installation</span>
         <h2 id="installHelpTitle">Ajouter Le Colonel à votre iPhone</h2>
-        <p>Apple demande une dernière confirmation depuis Safari. Voici les trois gestes à faire :</p>
+        <p>Pour installer Le Colonel depuis Safari :</p>
         <ol>
-          <li><span>1</span><div>Dans Safari, touchez le bouton <strong>Partager</strong> (le carré avec la flèche vers le haut).</div></li>
-          <li><span>2</span><div>Faites défiler les options puis choisissez <strong>Sur l’écran d’accueil</strong>.</div></li>
-          <li><span>3</span><div>Validez avec <strong>Ajouter</strong>. Le Colonel apparaîtra sur votre écran d’accueil.</div></li>
+          <li><span>1</span><div>Touchez <strong>Partager</strong> (le carré avec la flèche vers le haut).</div></li>
+          <li><span>2</span><div>Choisissez <strong>Sur l’écran d’accueil</strong>.</div></li>
+          <li><span>3</span><div>Validez avec <strong>Ajouter</strong>. Le logo du Colonel apparaîtra sur votre écran d’accueil.</div></li>
         </ol>
-        <p class="install-help-note">Si cette page n’est pas ouverte dans Safari, ouvrez d’abord Le Colonel dans Safari pour afficher cette option.</p>
+        <p class="install-help-note">Ouvrez bien cette page dans Safari, pas dans le navigateur intégré de GitHub.</p>
       </section>`;
     document.body.appendChild(overlay);
     overlay.querySelector(".install-help-close").addEventListener("click", () => overlay.remove());
