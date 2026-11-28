@@ -429,6 +429,54 @@ $("#menuBtn").addEventListener("click",()=>{
 $("#nav").classList.toggle("open");
 });
 
+let deferredInstallPrompt = null;
+window.addEventListener("beforeinstallprompt", event => {
+  event.preventDefault();
+  deferredInstallPrompt = event;
+});
+const installButton = $("#installAppBtn");
+if (installButton) {
+  const isIOS = /iphone|ipad|ipod/i.test(navigator.userAgent) ||
+    (navigator.platform === "MacIntel" && navigator.maxTouchPoints > 1);
+  const isStandalone = window.matchMedia("(display-mode: standalone)").matches ||
+    window.navigator.standalone === true;
+  if (isStandalone) {
+    installButton.textContent = "Application déjà installée";
+    installButton.disabled = true;
+  }
+  installButton.addEventListener("click", async () => {
+    $("#nav").classList.remove("open");
+    if (isStandalone) return;
+    if (deferredInstallPrompt) {
+      deferredInstallPrompt.prompt();
+      await deferredInstallPrompt.userChoice;
+      deferredInstallPrompt = null;
+      return;
+    }
+    const old = document.getElementById("installHelp");
+    if (old) old.remove();
+    const overlay = document.createElement("div");
+    overlay.id = "installHelp";
+    overlay.className = "install-help-overlay";
+    overlay.innerHTML = `
+      <section class="install-help-card" role="dialog" aria-modal="true" aria-labelledby="installHelpTitle">
+        <button class="install-help-close" type="button" aria-label="Fermer">×</button>
+        <span class="install-help-kicker">Le Colonel · Installation</span>
+        <h2 id="installHelpTitle">Ajouter Le Colonel à votre iPhone</h2>
+        <p>Apple demande une dernière confirmation depuis Safari. Voici les trois gestes à faire :</p>
+        <ol>
+          <li><span>1</span><div>Dans Safari, touchez le bouton <strong>Partager</strong> (le carré avec la flèche vers le haut).</div></li>
+          <li><span>2</span><div>Faites défiler les options puis choisissez <strong>Sur l’écran d’accueil</strong>.</div></li>
+          <li><span>3</span><div>Validez avec <strong>Ajouter</strong>. Le Colonel apparaîtra sur votre écran d’accueil.</div></li>
+        </ol>
+        <p class="install-help-note">Si cette page n’est pas ouverte dans Safari, ouvrez d’abord Le Colonel dans Safari pour afficher cette option.</p>
+      </section>`;
+    document.body.appendChild(overlay);
+    overlay.querySelector(".install-help-close").addEventListener("click", () => overlay.remove());
+    overlay.addEventListener("click", event => { if (event.target === overlay) overlay.remove(); });
+  });
+}
+
 $("#modal").addEventListener("click",e=>{
 if(e.target.id==="modal") closeModal();
 });
