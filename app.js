@@ -438,8 +438,12 @@ const installButton = $("#installAppBtn");
 if (installButton) {
   const isIOS = /iphone|ipad|ipod/i.test(navigator.userAgent) ||
     (navigator.platform === "MacIntel" && navigator.maxTouchPoints > 1);
-  const isStandalone = window.matchMedia("(display-mode: standalone)").matches ||
-    window.navigator.standalone === true;
+  // Sur iOS, seule la propriété standalone d'Apple confirme l'ouverture
+  // depuis l'icône installée. Les navigateurs intégrés (ex. GitHub) peuvent
+  // annoncer un display-mode trompeur.
+  const isStandalone = isIOS
+    ? window.navigator.standalone === true
+    : window.matchMedia("(display-mode: standalone)").matches;
   if (isStandalone) {
     installButton.textContent = "Application déjà installée";
     installButton.disabled = true;
